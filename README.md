@@ -161,6 +161,12 @@ DATATABLE(
 )
 ```
 
+
+<img width="1418" height="800" alt="02_workflow_delay" src="https://github.com/user-attachments/assets/369086d5-039e-4887-bbea-e8edd69ba4eb" />
+<img width="1422" height="797" alt="03_ecr_register" src="https://github.com/user-attachments/assets/790e32ba-79ba-442f-b8bb-b07ff9ce388e" />
+
+
+
 **Conditional formatting** is driven by measures that return hex colours (for example `Status Background Color`, `Status Font Color`, `Risk Font Color`), so the logic lives in the model and not in individual visuals.
 
 ## 8. Key insights (from the sample data)
@@ -199,16 +205,7 @@ DATATABLE(
 
 Power BI Desktop, Power Query, data modelling (star schema, sort dimensions), DAX (CALCULATE, KEEPFILTERS, iterators, variables, DATATABLE), KPI design, drill-through, custom tooltips, conditional formatting, slicer synchronization, dashboard design, data validation, engineering change management terminology.
 
-## 12. Files
-
-```
-/ECR_Tracking_Dashboard.pbix
-/data/ECR_Dashboard_Sample_Data.xlsx
-/images/            (dashboard screenshots)
-/README.md
-```
-
-## 13. Author
+## 12. Author
 
 **Aishwarya Godbharale**, [www.linkedin.com/in/
 aishwarya-godbharale-13ra9k9
