@@ -2,7 +2,7 @@
 
 An interactive Power BI dashboard that helps engineering management track Engineering Change Requests (ECRs) in an automotive program, spot delays, and prioritize which ECRs need attention.
 
-> **Disclaimer:** This is a personal portfolio project built on a **fictional, synthetic dataset**. It does not use confidential data from any company or customer, and it does not represent a real company implementation.
+> **Disclaimer:** This is a personal portfolio project built on a **fictional, synthetic dataset**. It does not use confidential data from any company or customer.
 
 ## 1. Business problem
 
@@ -47,7 +47,10 @@ A hidden tooltip page shows Total, Overdue, High Risk ECRs, and Average Days Ope
 
 ## 5. Data preparation (Power Query)
 
-> Replace this section with the steps you actually applied in Power Query (for example: promoted headers, set data types, checked for duplicates and blanks, handled "None" in Delay_Reason). Only list what you did.
+- Imported the ECR Excel dataset into Power BI.
+- Reviewed column names and data types.
+- Checked key fields, missing values, and data consistency.
+- Prepared the dataset for data modelling and dashboard creation.
 
 Notes on the data:
 - `Delay_Reason` contains the text value **"None"** for ECRs without a delay. It is a text value, not a blank, so measures exclude it explicitly.
