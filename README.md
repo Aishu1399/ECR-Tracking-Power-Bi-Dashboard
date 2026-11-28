@@ -26,6 +26,8 @@ This dashboard answers those questions in three pages.
 
 ## 3. Dashboard pages
 
+<img width="1423" height="805" alt="01_overview" src="https://github.com/user-attachments/assets/686d73bd-e2e0-48d7-a9d7-b3a130ee9465" />
+
 | Page | Purpose |
 |---|---|
 | **Overview** | Headline KPIs, ECRs by workflow stage, delay reasons, average days open by program (with 30-day target), annualized cost impact by subsystem. Slicers: Program, Subsystem, Risk Level, Status. |
@@ -53,6 +55,8 @@ Notes on the data:
 
 ## 6. Data model
 
+<img width="1350" height="777" alt="04_data_model" src="https://github.com/user-attachments/assets/0122c172-3edb-4037-8c4f-6e56930016d7" />
+
 A star schema with `ECR_Data` as the fact table and single-direction relationships from the dimension tables.
 
 | Dimension | Key | Relationship to ECR_Data |
@@ -67,7 +71,7 @@ A star schema with `ECR_Data` as the fact table and single-direction relationshi
 | Readiness | ECR_ID | One to one |
 
 Design decisions:
-- **Separate sort tables** (Dim_Stage, Dim_Validation, Dim_Aging, Dim_Risk) so categories follow business order instead of alphabetical order. A sort column added inside the fact table earlier caused a circular dependency, which is why dimension tables were used.
+- **Separate sort tables** (Dim_Stage, Dim_Validation, Dim_Aging, Dim_Risk) so categories follow business order instead of alphabetical order. Adding a sort column in the fact table earlier caused a circular dependency, so I used dimension tables instead.
 - **Single-direction filters** everywhere except the 1:1 Readiness relationship, to avoid ambiguity.
 - **Duplicate columns** (for example Risk_Level in Readiness, Subsystem in Dim_Part) are hidden, and all visuals use the ECR_Data versions.
 - Helper columns are hidden from the report view.
@@ -181,7 +185,7 @@ DATATABLE(
 | Average Days Open | `AVERAGE(Days_Open)` | 27.44 |
 
 - All slicers were tested one at a time against expected values.
-- Testing found that the first version of the Overdue, Open, and High Risk measures ignored the Status and Risk slicers, because a filter inside `CALCULATE` replaces an existing filter on the same column. They were rewritten with `KEEPFILTERS`.
+- Testing found that the first version of the Overdue, Open, and High Risk measures ignored the Status and Risk slicers because a filter inside `CALCULATE` replaces an existing filter on the same column. They were rewritten with `KEEPFILTERS`.
 - The first Pareto version showed 50 for every delay reason for the same reason, plus the fact that "None" was a text value and not a blank.
 
 ## 10. Limitations
@@ -206,7 +210,7 @@ Power BI Desktop, Power Query, data modelling (star schema, sort dimensions), DA
 
 ## 13. Author
 
-**[Aishwarya Godbharale]**, [www.linkedin.com/in/
+**Aishwarya Godbharale**, [www.linkedin.com/in/
 aishwarya-godbharale-13ra9k9
 Vanity URL name
 ]
